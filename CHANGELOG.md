@@ -1,3 +1,44 @@
+# v13.4.0 - 2026-12-06
+
+### Added
+
+- **Several rounds in a row.** `!hm 3` plays three rounds one after the other, `!hm blitz 3` three blitz rounds.
+  *Max per command* (5) caps the number and *Pause between rounds* (10 s) sets the gap; chat gets a line as the run
+  starts, a header before each round and one at the end. The rest of a run is dropped when a moderator stops it, when
+  a round runs out without a single guess, or when no word is left. Switch it off with *Allow several rounds in a row*
+  on the Game page and every start plays one round, as before. `StartRound` takes the number as `hangmanRounds`.
+- **A second channel point reward for several rounds** (Twitch), beside the one that starts a single round: *Reward ID
+  (several rounds)* and *Max per redeem* on the Access page. With *Require Viewer to Enter Text* on the reward, viewers
+  type the number of rounds; without it every redemption plays the maximum. The stake is spread over the rounds.
+- **A jackpot.** Every round chat loses or lets run out, with at least one guess in it, adds a share of what its win
+  would have paid (*Grows per lost round by*, 50 %). It is won only at the end of a run of at least *Only from this
+  many rounds* (3), by whoever found the most letters or solved the most words in it (*The pot goes to*); a tie
+  shares it. A single round never wins it, and Free mode leaves it alone. Each platform has its own pot, kept across
+  restarts of Streamer.bot.
+- **Wrong guesses can cost points in Evil Hangman.** With *Wrong guesses cost points* on, a wrong guess takes what a
+  right letter would have paid, *Penalty* percent of it (100 %), once per life it costs, times the blitz multiplier
+  in a blitz round, and never more than the viewer has.
+- **Symbols left out** on the Words page: characters chat never sees in a word, neither masked nor in clear, and
+  never has to guess. Apostrophes are on the list from the start, so *don't* plays as `_ _ _ _`. Type a symbol and
+  press Enter, and it is listed by its name: a comma becomes *Comma* (UIFramework 2.10.0, which the window fetches by
+  itself).
+- **Three designs for the overlay,** under *Design* on the Overlay page: *Classic* is the figure beside the word, as
+  before; *Lower third* is a bar along the bottom edge of the source; *Minimal* sets the letters on lines with nothing
+  behind them. Lower third and Minimal leave the figure out, the hearts count the lives.
+- **The overlay shows the time left** with a bar that turns red for the last seconds (those of the time reminder,
+  else 10), which round of a run is on, and the jackpot while it can be won. Each has its own switch under *Show on overlay*.
+- **The check before saving asks about** one reward ID used for both rewards, a jackpot while several rounds are off,
+  runs too short for the jackpot to be won, and a penalty while letters pay nothing.
+
+### Changed
+
+- **The round's clock stands still while Evil Hangman's glitch plays,** on the overlay and in the game, so chat has
+  the time it had left for the new word. The time reminder waits for the glitch too.
+- **The demo and the sample round give the swapped word its own hint,** instead of keeping the one of the word before.
+- **Only letters count as a word's length.** Apostrophes, hyphens and digits no longer add to the length bonus, hold
+  back the hint threshold or raise the length in the log.
+- The overlay is version 13 and replaces an older copy on the next round.
+
 # v13.3.3 - 2026-11-17
 
 ### Changed
