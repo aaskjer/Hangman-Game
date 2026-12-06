@@ -48,7 +48,7 @@ round ends when someone solves it, the lives run out or the clock does.
   capitals and rivers from Wikidata, German nouns from OdeNet, Pokémon from PokéAPI, video games from IGDB.
   Apostrophes and any other symbol you list are left out of the puzzle.
 - 💰 **Payouts with a ceiling.** A base reward for the word, optional points per letter, and a bonus for harder
-  and longer words, capped so a twenty-letter answer cannot drain your currency. Subscribers and VIPs can
+  and longer words, capped so a twenty-letter answer cannot drain your currency playing Evil Hangman. Subscribers and VIPs can
   earn a boost.
 - 🎫 **Channel Points on Twitch.** A redemption can start the round, with the stake taken from what the viewer
   typed or from the reward's cost. Wins pay out in your custom currency.
