@@ -35,13 +35,18 @@ round ends when someone solves it, the lives run out or the clock does.
 ## ✨ Highlights
 
 - ⚡ **Twists to switch on.** Blitz rounds bring less time, fewer lives and multiplied points. Evil Hangman
-  swaps the word mid-round and keeps one revealed letter. Win streaks can pay a bonus.
-- 📺 **An overlay that plays along.** The gallows fills in with every wrong guess and adapts to the number of
-  lives. Evil Hangman's swap plays as a glitch, and chat only hears about it once the glitch is over. After
+  swaps the word mid-round and keeps one revealed letter, and can make wrong guesses cost points. Win streaks can
+  pay a bonus.
+- 🔁 **Several rounds in a row.** `!hm 3` plays three rounds back to back, from chat or from a channel point reward
+  of their own. A jackpot fed by every lost round goes to the best letter finder or word solver of a run.
+- 📺 **An overlay that plays along.** Three designs: the classic gallows that fills in with every wrong guess, a
+  lower third, or letters on lines with nothing behind them. A clock shows how long the round has left, and stands
+  still while Evil Hangman's swap plays as a glitch; chat only hears about the swap once the glitch is over. After
   an update the game refreshes the browser source in OBS by itself, and a demo or a sample round shows it in place
   before you go live.
 - 📚 **Wordlists from free sources.** The importer fills the wordlist with hints and difficulty: countries,
   capitals and rivers from Wikidata, German nouns from OdeNet, Pokémon from PokéAPI, video games from IGDB.
+  Apostrophes and any other symbol you list are left out of the puzzle.
 - 💰 **Payouts with a ceiling.** A base reward for the word, optional points per letter, and a bonus for harder
   and longer words, capped so a twenty-letter answer cannot drain your currency. Subscribers and VIPs can
   earn a boost.
@@ -58,7 +63,12 @@ round ends when someone solves it, the lives run out or the clock does.
   German, and in part Spanish, French or Brazilian Portuguese, and lets you rename, move or hide pages and fields.
 
 <p align="center">
-  <img src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/overlay/round.png?raw=true" alt="A round on the overlay" width="620">
+  <img src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/overlay/round.png?raw=true" alt="A round on the overlay, classic design" width="620">
+</p>
+
+<p align="center">
+  <img src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/overlay/lower-third.png?raw=true" alt="The same round as a lower third" width="760"><br>
+  <img src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/overlay/minimal.png?raw=true" alt="The same round, minimal" width="440">
 </p>
 
 ---

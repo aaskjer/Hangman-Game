@@ -24,21 +24,21 @@ The window has one page per subject, picked from the rail on the left. Every fie
 ## Game
 <p align="center"><img alt="Game page" src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/screenshots/game.png?raw=true"></p>
 
-Lives, round duration and the time reminder, then when hints appear and what a win pays. Word scaling sits here too: harder and longer words earn a percentage on top, capped so a very long word cannot run away with your currency.
+Lives, round duration and the time reminder, then when hints appear and what a win pays. *Several rounds* lets `!hm 3` play three rounds in a row, with a ceiling and a pause between them. Word scaling sits here too: harder and longer words earn a percentage on top, capped so a very long word cannot run away with your currency.
 
-Between the hints and the payout sit the two optional twists. [Blitz](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-blitz-rounds) sets how often a round turns into a short, multiplied one and whether mods may call one with `!hm blitz`. [Evil Hangman](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-evil-hangman) sets when the word is swapped, whether lives refill, and how long the overlay glitches.
+Between the hints and the payout sit the two optional twists. [Blitz](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-blitz-rounds) sets how often a round turns into a short, multiplied one and whether mods may call one with `!hm blitz`. [Evil Hangman](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-evil-hangman) sets when the word is swapped, whether lives refill, how long the overlay glitches, and whether wrong guesses cost points. The [jackpot](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-several-rounds--jackpot) grows with every lost round and is won at the end of a run.
 
 ## Words
 <p align="center"><img alt="Words page" src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/screenshots/words.png?raw=true"></p>
 
-Add, edit and delete [words](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-wordlist), one row each with a [hint](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-hints), a category and a difficulty; `Add row` adds one, `×` takes one out, `Restore defaults` brings the built-in list back. The difficulty range and the categories left out sit above the list.
+Add, edit and delete [words](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-wordlist), one row each with a [hint](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-hints), a category and a difficulty; `Add row` adds one, `×` takes one out, `Restore defaults` brings the built-in list back. The difficulty range and the categories left out sit above the list, and so do the *Symbols left out*: characters a word never shows and chat never guesses, apostrophes among them. Type a symbol and press Enter, and it is listed by its name.
 
 *Import words* [fetches words](https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-importing-words) with hints from Wikidata, OdeNet, PokéAPI or IGDB: pick a source, a topic and the limits, then *Import now*. Words the list already holds are skipped, the rest lands in `Hangman-Wordlist.json` in the category you named - reopen the window to see them in the list.
 
 ## Overlay
 <p align="center"><img alt="Overlay page" src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/screenshots/overlay.png?raw=true"></p>
 
-A local HTML file that OBS loads as a browser source and that repaints itself as the round runs. *Create the browser source in OBS* creates the scene and the source over your existing Streamer.bot OBS connection. The gallows, the colours, the scale and what is shown next to the word are all set here.
+A local HTML file that OBS loads as a browser source and that repaints itself as the round runs. *Create the browser source in OBS* creates the scene and the source over your existing Streamer.bot OBS connection. The design (classic, lower third or minimal), the gallows, the colours, the scale and what is shown next to the word, the time left included, are all set here.
 
 OBS keeps showing the overlay it loaded until the browser source is refreshed. The game does that by itself after an update; *Refresh the overlay in OBS* does it on demand.
 
@@ -47,7 +47,7 @@ OBS keeps showing the overlay it loaded until the browser source is refreshed. T
 ## Access
 <p align="center"><img alt="Access page" src="https://github.com/aaskjer/Hangman-Game/blob/main/Assets/screenshots/access.png?raw=true"></p>
 
-Who may start a round and who may not play at all, the start cooldowns, the guess rate limit, and the addicted list for regulars who should earn less and pace themselves. Channel Points live here as well.
+Who may start a round and who may not play at all, the start cooldowns, the guess rate limit, and the addicted list for regulars who should earn less and pace themselves. Channel Points live here as well, with an optional second reward that plays several rounds.
 
 Channel Points are a work in progress. The code came from another game and the author is not an affiliate, so it is not properly tested — if something misbehaves, please report it [here](https://github.com/aaskjer/Hangman-Game/issues).
 

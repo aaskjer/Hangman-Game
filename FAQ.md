@@ -92,6 +92,7 @@ It already is clear — the round lives in memory only, so a restart ends it, an
 |---------|-----|--------------|
 | `!hm` / `!hangman` | Mod / Broadcaster | Start a new round |
 | `!hm blitz` | Mod / Broadcaster | Start a [blitz round](#-blitz-rounds) |
+| `!hm 3` / `!hm blitz 3` | Mod / Broadcaster | Start [three rounds in a row](#-several-rounds--jackpot) |
 | `!killhm` / `!killhangman` | Mod / Broadcaster | Stop the current round |
 | `!g` / `!guess` `<letter or word>` | Everyone | Guess a letter or the full word |
 | `!hmr` / `!hangmanrepeat` | Everyone | Repeat the current word state |
@@ -118,6 +119,10 @@ No. A duplicate letter guess sends `MsgAlreadyGuessed` and is ignored — it doe
 **Q: What about words with a hyphen or a digit in them?**
 
 Only letters are hidden. Hyphens, digits and other signs in a word show from the start, so *R2-D2* is played as `R 2 - D 2` with the two letters to find. A guess that is not a letter or a word is answered with `MsgInvalidGuess` and does not make you a player of the round.
+
+**Q: And apostrophes?**
+
+They are left out: neither shown nor masked, and nobody has to guess them, so *don't* plays as `_ _ _ _`. **Symbols left out** on the **Words** page holds them from the start, and takes any other character the same way: type it and press Enter, and it is listed by its name, a comma as *Comma*. Take *Apostrophe* off the list to show apostrophes from the start like the other signs. A word guess ignores them either way.
 
 ---
 
@@ -222,6 +227,34 @@ One from the same category when **Prefer Same Category** is on and a word fits, 
 
 The swap message waits until the glitch has played out on the overlay (**Glitch Duration** plus half a second), and guesses, `!hmr` and the "already running" reply are ignored until then — any reply would show the new word before the overlay does. If the round ends during the glitch, the message is dropped. With the duration at `0`, or the overlay switched off, the swap is announced at once.
 
+**Q: Does the glitch eat into the round's time?**
+
+No. From v13.4.0 the round's clock stands still while the glitch plays, on the overlay and in the game, and runs on from where it stopped once chat can guess the new word. The time reminder waits for the glitch as well.
+
+**Q: Can wrong guesses cost points?**
+
+With **Wrong guesses cost points** on, and only while Evil Hangman is on: a wrong guess takes what a right letter would have paid, **Penalty** percent of **Points per letter** (100 = exactly that), once for every life it costs, so twice for a wrong whole word, and times the blitz multiplier in a blitz round. Nobody loses more than they have, and nothing is taken in Free mode or while letters pay nothing.
+
+---
+
+## 🔁 Several Rounds & Jackpot
+
+**Q: How do I play several rounds in a row?**
+
+Add the number to the start command: `!hm 3` plays three rounds one after the other, `!hm blitz 3` three blitz rounds. **Max per command** caps the number (a higher one plays the maximum and says so), and **Pause between rounds** is the gap between them. Chat gets a line as the run starts, `Round 2 of 3` before each round and one more at the end. Switch **Allow several rounds in a row** off on the **Game** page and every start plays one round.
+
+**Q: What ends a run early?**
+
+`!killhm`, during a round or in the pause between two; a round that runs out without a single guess, since nobody seems to be playing; and running out of words. Chat hears how many rounds were dropped.
+
+**Q: Can a channel point reward start several rounds?**
+
+Yes, a second reward beside the one for single rounds: paste its ID into **Reward ID (several rounds)** on the **Access** page. With *Require Viewer to Enter Text* on the Twitch reward, viewers type the number of rounds, capped by **Max per redeem**; without it every redemption plays that maximum. Its stake is the fixed stake or the reward's cost, spread over the rounds. `StartRound` from your own action takes the number as `hangmanRounds`.
+
+**Q: How does the jackpot work?**
+
+Every round chat loses or lets run out, with at least one guess in it, adds **Grows per lost round by** percent of what its win would have paid (word scaling, blitz and stake included) to a pot. Keep that below 100, so losing on purpose fills the pot more slowly than winning pays. The pot is only won at the end of a run of at least **Only from this many rounds**, by whoever found the most letters or solved the most words in it, as **The pot goes to** says; a tie shares it, and what does not split evenly stays in. A single round never wins it, Free mode neither fills nor pays it, and each platform has its own pot, kept across restarts. The overlay shows it during a run that can win it.
+
 ---
 
 ## 🛡️ Anti-Cheat & Cooldowns
@@ -308,7 +341,7 @@ Custom > Chat Game > Hangman Game: `Hangman: Game Start`, `Game Win`, `Game Loss
 
 **Q: Can one of my own actions start a round?**
 
-Yes, from v13.3.0: add an **Execute C# Method** sub-action to any action, pick the `Hangman Game` action's code and the method `StartRound`. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then starts a round, with no cooldown and no moderator check. Two optional arguments, set before it: `hangmanPlatform` (`twitch`, `youtube`, `kick` or `all`) and `hangmanBlitz` (`true` forces a blitz round while blitz rounds are on). Without `hangmanPlatform` the round goes to the chat the event came from, or, when the event came from no chat, to every platform with an account in Streamer.bot. Afterwards `hangmanStarted` says whether a round began and `hangmanStartedOn` where. A round already running is left alone, and the method then returns false, which stops the rest of your action.
+Yes, from v13.3.0: add an **Execute C# Method** sub-action to any action, pick the `Hangman Game` action's code and the method `StartRound`. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then starts a round, with no cooldown and no moderator check. Optional arguments, set before it: `hangmanPlatform` (`twitch`, `youtube`, `kick` or `all`), `hangmanBlitz` (`true` forces a blitz round while blitz rounds are on) and, from v13.4.0, `hangmanRounds` (a number of rounds to play in a row). Without `hangmanPlatform` the round goes to the chat the event came from, or, when the event came from no chat, to every platform with an account in Streamer.bot. Afterwards `hangmanStarted` says whether a round began and `hangmanStartedOn` where. A round already running is left alone, and the method then returns false, which stops the rest of your action.
 
 **Q: Can a round start when Twitch runs ads?**
 
@@ -368,7 +401,11 @@ Yes. Each platform has its own `GameState` in memory, so a Twitch round and a Yo
 
 **Q: What does the overlay show?**
 
-A local HTML file that OBS loads as a browser source and that repaints itself while the round runs: the gallows filling in with every wrong guess, the masked word, and whichever of category, lives, guessed letters, wrong letters, wrong words and hint you switch on. When the round ends it shows the answer and fades out after the delay you set — `0` makes it disappear at once. A round that has faded out stays gone when OBS reloads the page or you save the settings.
+A local HTML file that OBS loads as a browser source and that repaints itself while the round runs: the gallows filling in with every wrong guess, the masked word, and whichever of category, lives, guessed letters, wrong letters, wrong words, hint, time left, round of a run and jackpot you switch on. The time left runs as a bar that turns red for the last seconds and stands still while Evil Hangman's glitch plays.
+
+**Q: Which designs are there?**
+
+**Design** on the **Overlay** page: *Classic* puts the gallows beside the word; *Lower third* lays a bar along the bottom edge of the source, in the background colour (85 % opaque while the background opacity is 0); *Minimal* sets the letters on lines with nothing behind them. Lower third and Minimal leave the figure out, the hearts count the lives. Colours, scale and the switches under *Show on overlay* apply to all three. When the round ends it shows the answer and fades out after the delay you set — `0` makes it disappear at once. A round that has faded out stays gone when OBS reloads the page or you save the settings.
 
 **Q: How do I get it into OBS?**
 
