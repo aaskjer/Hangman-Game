@@ -1,3 +1,14 @@
+# v13.4.1 - 2026-12-14
+
+### Changed
+
+- The settings action is 1.0.0, the host block UIFramework 3.0.1's. The window offers UIFramework 3.0.1 on its next
+  open. Nothing in your settings changes.
+- **The window's layout file has moved.** `uiframework.layout.json`, which keeps the theme and your layout of the
+  window, lies in the folder `UIFramework` next to `configs.json` now. The window moves it there by itself.
+- **An update straight from a version before v13.0.0** starts the window dark: `DarkMode` in the old settings file is
+  no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.
+
 # v13.4.0 - 2026-12-06
 
 ### Added
@@ -38,6 +49,13 @@
 - **Only letters count as a word's length.** Apostrophes, hyphens and digits no longer add to the length bonus, hold
   back the hint threshold or raise the length in the log.
 - The overlay is version 13 and replaces an older copy on the next round.
+
+### Fixed
+
+- **A channel point reward starts a round right after the import.** The game action had no *Reward Redemption*
+  trigger, so a redemption only reached the game once you had added one yourself. The import now brings one, set to
+  any reward, and the game answers only the IDs under *Reward ID* and *Reward ID (several rounds)*. Every other
+  reward is left alone: no refund, no chat line, nothing in the log.
 
 # v13.3.3 - 2026-11-17
 

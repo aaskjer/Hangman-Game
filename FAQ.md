@@ -8,12 +8,12 @@
 
 Under your Streamer.bot base directory:
 ```
-Chat Games/Hangman Game/configs.json            ← settings and every chat message
-Chat Games/Hangman Game/uiframework.layout.json ← your layout of the window: theme, language, renamed or hidden pages and fields
-Chat Games/Hangman Game/Hangman-Wordlist.json   ← word pool
-Chat Games/Logs/HM-log-YYYY-MM-DD.txt           ← action log, one file per day
-Chat Games/Hangman Game/Import Cache/           ← OdeNet download for the word importer
-UIFramework/lib/<version>/UIFramework.dll       ← the settings window, downloaded on first open
+Chat Games/Hangman Game/configs.json                        ← settings and every chat message
+Chat Games/Hangman Game/UIFramework/uiframework.layout.json ← your layout of the window: theme, language, renamed or hidden pages and fields
+Chat Games/Hangman Game/Hangman-Wordlist.json               ← word pool
+Chat Games/Logs/HM-log-YYYY-MM-DD.txt                       ← action log, one file per day
+Chat Games/Hangman Game/Import Cache/                       ← OdeNet download for the word importer
+UIFramework/lib/<version>/UIFramework.dll                   ← the settings window, downloaded on first open
 ```
 A `configs.json` from before v13 keeps working: the window reads its old names and writes the new ones on the first save. Older installs also have a `messages.json` next to it; since v13.1.0 its messages move into `configs.json` on the first run of the game or of the settings window, and the file stays as `messages.json.migrated`. Editing any of this by hand is never necessary — the settings window writes all of it.
 
@@ -61,6 +61,8 @@ Settings → **Access** → turn off **Require Mod To Start**. The broadcaster c
 
 1. Turn on **Use Channel Points To Start** on the **Access** page.
 2. Paste your **Reward ID** into the field — the button beside it opens a reward lookup.
+
+The import already gives the `Hangman Game` action a *Reward Redemption* trigger for any reward, from v13.4.0. The game answers only the IDs you saved and leaves every other reward alone, so there is no trigger to add or pick.
 
 On Twitch the chat command then starts a round for moderators and the broadcaster only; everyone still guesses with `!g` as before. Viewers on the **Blocked users** list cannot start a round either way, and with **Rounds only during ads** on, a redemption outside an ad break is refunded like any other that cannot start a round.
 
